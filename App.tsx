@@ -9,6 +9,7 @@ import {
   StyleSheet,
   KeyboardAvoidingView,
   Platform,
+  Pressable,
 } from 'react-native';
 import { Resultado } from './components/Resultado';
 
@@ -40,10 +41,7 @@ export default function App() {
   }
 
   return (
-    <KeyboardAvoidingView
-      style={styles.contenedor}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-    >
+    <View style={styles.contenedor}>
       <Text style={styles.titulo}>Calculadora de IMC</Text>
 
       <TextInput
@@ -62,9 +60,9 @@ export default function App() {
         keyboardType="numeric"
       />
 
-      <TouchableOpacity style={styles.boton} onPress={calcularImc}>
+      <Pressable style={styles.boton} onPress={calcularImc}>
         <Text style={styles.textoBoton}>Calcular</Text>
-      </TouchableOpacity>
+      </Pressable>
 
       <Modal
         animationType="slide"
@@ -72,13 +70,13 @@ export default function App() {
         visible={modalVisible}
         onRequestClose={reset}
       >
-        <TouchableOpacity style={styles.modalFondo} activeOpacity={1} onPress={reset}>
+        <Pressable style={styles.modalFondo} onPress={reset}>
           <View style={styles.modalContenido}>
             <Resultado imc={imc} />
           </View>
-        </TouchableOpacity>
+        </Pressable>
       </Modal>
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 

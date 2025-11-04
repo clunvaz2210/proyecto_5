@@ -11,7 +11,7 @@ export default function VisorNivel({ nivel, seleccionado }: Props) {
   return (
     <View 
       style={[
-        seleccionado ? styles.contenedorDestacado : styles.contenedorSinDestacar,
+        seleccionado ? styles.contenedorSinDestacar : styles.contenedorDestacado,
         { backgroundColor: nivel.color }
       ]}
     >
