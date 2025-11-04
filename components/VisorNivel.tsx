@@ -1,7 +1,13 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
+import { Nivel } from '../models/Nivel' // Asegúrate de importar el tipo
 
-export default function VisorNivel({nivel, seleccionado}) {
+type Props = {
+  nivel: Nivel;
+  seleccionado: boolean;
+};
+
+export default function VisorNivel({ nivel, seleccionado }: Props) {
   return (
     <View 
       style={[
